@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeAnalysis</title>
+
+<style>
+:root{
+  --bg:#0e0b16;
+  --card:#161225;
+  --border:#2b2340;
+  --text:#eaeaf0;
+  --muted:#a6a1c0;
+  --accent:#7c6cff;
+  --error:#ff6b6b;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto;
+  background:
+    radial-gradient(900px 500px at 20% -10%, #2a235a, transparent 60%),
+    var(--bg);
+  color:var(--text);
+}
+
+.page{
+  max-width:1100px;
+  margin:90px auto;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:64px;
+}
+
+@media(max-width:900px){
+  .page{
+    grid-template-columns:1fr;
+    margin:50px auto;
+  }
+}
+
+h1{
+  font-size:34px;
+  margin:0 0 14px;
+}
+
+p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.card{
+  background:linear-gradient(180deg,#1b1633,#141028);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+label{
+  display:block;
+  font-size:13px;
+  margin-top:16px;
+  margin-bottom:6px;
+  color:var(--muted);
+}
+
+input,select{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:14px;
+  background:#0e0b16;
+  color:var(--text);
+}
+
+input::placeholder{
+  color:#6e688f;
+}
+
+button{
+  margin-top:26px;
+  width:100%;
+  padding:12px;
+  background:linear-gradient(135deg,#7c6cff,#9b8cff);
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  filter:brightness(1.05);
+}
+
+.loading{
+  display:none;
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.error-box{
+  margin-bottom:14px;
+  padding:10px 12px;
+  border-radius:8px;
+  background:rgba(255,107,107,.12);
+  color:var(--error);
+  font-size:14px;
+  border:1px solid rgba(255,107,107,.35);
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- SOL TARAF / AÇIKLAMA -->
+  <div>
+    <h1>Understand your project quality</h1>
+    <p>
+      Analyze a real subset of your GitHub repository and receive a
+      <strong>calibrated AI score</strong> with concrete, actionable
+      improvement insights.
+    </p>
+  </div>
+
+  <!-- SAĞ TARAF / FORM -->
+  <div class="card">
+
+    {% if error %}
+      <div class="error-box">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="post" onsubmit="return validateForm()">
+      {% csrf_token %}
+
+      <label>Field</label>
+      <select name="field">
+        <option value="web">Web</option>
+        <option value="ml">ML</option>
+        <option value="mobile">Mobile</option>
+        <option value="data">Data</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label>GitHub repository</label>
+      <input
+        id="repo"
+        name="github_url"
+        placeholder="https://github.com/username/repository"
+        required
+      >
+
+      <label>GitHub token</label>
+      <input
+        id="token"
+        name="github_token"
+        placeholder="ghp_********************************"
+        required
+      >
+
+      <button type="submit">Analyze repository</button>
+      <div class="loading" id="loading">
+        Analyzing… (~10–15 seconds)
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+function validateForm(){
+  const repo = document.getElementById("repo").value.trim();
+  const token = document.getElementById("token").value.trim();
+
+  if(!repo.startsWith("https://github.com/")){
+    alert("Please enter a valid GitHub repository URL.");
+    return false;
+  }
+
+  if(!token.startsWith("ghp_") || token.length < 20){
+    alert("Please enter a valid GitHub token.");
+    return false;
+  }
+
+  document.getElementById("loading").style.display = "block";
+  return true;
+}
+</script>
+
+</body>
+</html>

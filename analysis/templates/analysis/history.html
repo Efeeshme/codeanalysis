@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Analyses</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto;
+  background:#0e0b16;
+  color:#ffffff;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  border-bottom:1px solid #2b2340;
+}
+
+.topbar .brand{
+  font-weight:700;
+  color:#7c6cff;
+}
+
+.topbar a{
+  color:#a6a1c0;
+  text-decoration:none;
+  font-size:14px;
+  margin-left:18px;
+}
+
+.container{
+  max-width:900px;
+  margin:48px auto;
+  padding:0 24px;
+}
+
+h1{
+  margin-bottom:24px;
+}
+
+.card{
+  background:#161225;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:16px;
+}
+
+.score{
+  font-size:26px;
+  font-weight:700;
+  color:#7c6cff;
+}
+
+.meta{
+  color:#a6a1c0;
+  font-size:14px;
+  margin-top:6px;
+}
+
+.empty{
+  background:#161225;
+  padding:32px;
+  border-radius:14px;
+  color:#a6a1c0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">CodeAnalysis</div>
+  <div>
+    <span style="color:#a6a1c0">{{ request.user.username }}</span>
+    <a href="/logout/">Logout</a>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <h1>My analyses</h1>
+
+  {% if analyses %}
+    {% for analysis in analyses %}
+      <div class="card">
+        <div class="score">{{ analysis.score }}/10</div>
+
+        <div class="meta">
+          {{ analysis.repo_url }}
+        </div>
+
+        <div class="meta">
+          Field: {{ analysis.field }} ·
+          {{ analysis.created_at|date:"d M Y H:i" }}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      No saved analyses yet.<br>
+      Run an analysis to start tracking your progress.
+    </div>
+  {% endif %}
+
+  <div style="margin-top:32px">
+    <a href="/" style="color:#7c6cff;text-decoration:none">
+      ← New analysis
+    </a>
+  </div>
+
+</div>
+</body>
+</html>

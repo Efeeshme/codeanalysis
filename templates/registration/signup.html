@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create account</title>
+
+<style>
+body{
+  background:#0e0b16;
+  color:#fff;
+  font-family:system-ui;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background:#161225;
+  padding:32px;
+  border-radius:16px;
+  width:380px;
+}
+
+h2{margin-bottom:20px}
+
+label{
+  display:block;
+  font-size:13px;
+  margin-top:14px;
+  margin-bottom:6px;
+  color:#a6a1c0;
+}
+
+input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:none;
+  font-size:14px;
+}
+
+button{
+  margin-top:22px;
+  width:100%;
+  padding:12px;
+  background:#7c6cff;
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.error{
+  background:#2b2340;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:14px;
+  font-size:13px;
+}
+
+a{color:#a6a1c0;font-size:13px}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h2>Create account</h2>
+
+  {% if form.errors %}
+    <div class="error">
+      {% for field in form %}
+        {% for error in field.errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <label>Username</label>
+    {{ form.username }}
+
+    <label>Email (optional)</label>
+    {{ form.email }}
+
+    <label>Password</label>
+    {{ form.password1 }}
+
+    <label>Repeat password</label>
+    {{ form.password2 }}
+
+    <button type="submit">Create account</button>
+  </form>
+
+  <p style="margin-top:14px">
+    <a href="/login/">Already have an account?</a>
+  </p>
+</div>
+</body>
+</html>
