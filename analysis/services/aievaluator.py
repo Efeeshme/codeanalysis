@@ -36,15 +36,12 @@ def evaluate_project(field: str, repo_url: str, code_files: Dict[str, str]) -> D
     # 🔴 Hard fail: hiç kod yoksa
     if not code_files:
         return {
-            "raw_score": 1,
+            "raw_score": None,
             "score": 1,
             "band": "LOW",
-            "label": "Poor / Incomplete project",
-            "reasons": ["No source code files were available for analysis."],
-            "improvement_steps": [
-                "Expose source code files in the repository.",
-                "Avoid committing only configs/assets without actual source code.",
-            ],
+            "label": "Analysis failed",
+            "reasons":  ["Repository could not be loaded or was empty."],
+            "improvement_steps": ["Retry later or check GitHub API limits."]
         }
 
     client = OpenAI()
@@ -101,7 +98,7 @@ Rules:
             "raw_score": 2,
             "score": 2,
             "band": "LOW",
-            "label": "Unstable analysis",
+            "label": "AI response parsing failed",
             "reasons": ["AI returned an invalid JSON response."],
             "improvement_steps": [
                 "Retry the analysis.",
