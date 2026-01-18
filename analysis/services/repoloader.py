@@ -75,6 +75,7 @@ def _walk(api_url: str, token: str, files: Dict[str, str], budget: int) -> Tuple
 
     r = _github_get(api_url, token)
     if r.status_code != 200:
+        print(f"[GITHUB_FETCH_FAIL] url={api_url} status={r.status_code}")
         return files, budget
 
     items = r.json()
